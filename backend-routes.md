@@ -17,6 +17,8 @@
 
 ### **`listings`**
 
-* `GET`
-* `GET`
-* `GET`
+* `GET /api/listings` - return all relevant listings
+* `POST /api/listings` - create listing
+* `GET /api/listing/:id` - returns single listing
+* `PATCH /api/listing/:id` - edit listing
+* `DELETE /api/listing/:id` - remove listing
