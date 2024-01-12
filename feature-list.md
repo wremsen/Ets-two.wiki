@@ -13,9 +13,11 @@ Ets-two, and Etsy clone, is an ecommerce application where users will be able to
 ### 3. Product Listings
 
 * Logged in users will be able create listings
-* Logged in users will be able to edit listings and remove listings
 * Users will be able to view listings
-* CRUD feature
+
+### 4. User "Shop"
+* Logged in users can create shop to list products
+* Users can view shop's page
 
 ### 4. Cart
 
