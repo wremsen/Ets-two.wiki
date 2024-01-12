@@ -12,8 +12,20 @@
 
 * index `email, unique: true`
 * index `session_token, unique: true`
-* `has_many listings`
 * `has_many comments`
+* `has one shop`
+
+## `shops`
+
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | bigint        | not null, primary key          |
+| `user_id`       | integer       | not null, indexed, foreign key |
+| `created_at`    | datetime      | not null                       |
+| `updated_at`    | datetime      | not null                       |
+
+* belongs to `user`
+* has many `listings`
 
 
 ## `listings`
@@ -22,13 +34,15 @@
 | `id`            | bigint        | not null, primary key          |
 | `name`          | string        | not null                       |
 | `description`   | text          | not null                       |
-| `user_id`       | integer       | not null, indexed, foreign key |
+| `price`   | integer | not null                       |
+| `shop_id`       | integer       | not null, indexed, foreign key |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
-* `user_id` references `users`
-* index `user_id`
-* `belongs to :user`
+* `shop_id` references `shops`
+* index `shop_id`
+* `belongs to :shop`
+* has many `comments`
 
 ## `comments`
 | **column name** | **data type** | **details**                    |
@@ -47,14 +61,15 @@
 * `belongs to :user`
 * `belongs to :listing`
 
-## `cart`
+## `cart_items`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | bigint        | not null, primary key          |
-| `user_id`    | integer       | not null, indexed, foreign key |
+| `listing_id`    | integer       | not null, indexed, foreign key |
+| `user_id`       | integer       | not null, indexed, foreign key |
 | `created_at`    | datetime      | not null                       |
 | `updated_at`    | datetime      | not null                       |
 
 * `user_id` references `users`
 * index on `user_id`
-* `has_many listings`
+* joins `users` and `listings`
